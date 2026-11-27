@@ -8,6 +8,7 @@ import { BATHROOM_GENERATORS } from './bathroom';
 import { BED_GENERATORS } from './beds';
 import { DECOR_GENERATORS } from './decor';
 import { DLIFE_FURNITURE_GENERATORS } from './dlife.furniture';
+import { DLIFE_FIXTURES_GENERATORS } from './dlife.fixtures';
 import { ESSENTIALS_GENERATORS } from './essentials';
 import { KIDS_GENERATORS } from './kids';
 import { KITCHEN_GENERATORS } from './kitchen';
@@ -34,6 +35,7 @@ const FAMILIES = {
   essentials: ESSENTIALS_GENERATORS,
   kids: KIDS_GENERATORS,
   dlifeFurniture: DLIFE_FURNITURE_GENERATORS,
+  dlifeFixtures: DLIFE_FIXTURES_GENERATORS,
 };
 
 /** Every premium generator by name. Two families may never use the same name: one would silently replace the other. */
