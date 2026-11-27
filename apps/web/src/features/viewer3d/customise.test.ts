@@ -119,6 +119,14 @@ describe('surface sections', () => {
     expect(face.find((s) => s.label === 'Murals')!.options.map((o) => o.id)).toEqual(['wall.mural.meadow', 'wall.mural.meadow.dado']);
     expect(walls.some((s) => s.label === 'Murals')).toBe(false);
     expect(walls.find((s) => s.label === 'Panelling and paper')!.options.map((o) => o.id)).toContain('wall.panel.beadboard');
+    // The designed feature walls sit with the panelling and paper; the mosaic band with the tiles; the new floors with stone and tile.
+    expect(face.find((s) => s.label === 'Panelling and paper')!.options.map((o) => o.id)).toEqual(expect.arrayContaining(['wall.texture.inlay', 'wall.texture.grooved']));
+    expect(walls.find((s) => s.label === 'Panelling and paper')!.options.map((o) => o.id)).toContain('wall.texture.grooved');
+    expect(face.find((s) => s.label === 'Stone, tile and plaster')!.options.map((o) => o.id)).toContain('wall.tile.stone.mosaic');
+    expect(walls.flatMap((s) => s.options.map((o) => o.id))).not.toContain('wall.tile.stone.mosaic');
+    expect(finishSections('floor', finishOptions('floor')).find((s) => s.label === 'Stone and tile')!.options.map((o) => o.id)).toEqual(
+      expect.arrayContaining(['floor.tile.cream.gloss', 'floor.tile.beige.matte']),
+    );
     expect(MATERIAL_LIST.length).toBeGreaterThan(40);
   });
 

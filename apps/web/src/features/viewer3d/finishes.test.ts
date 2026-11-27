@@ -34,10 +34,14 @@ describe('material grouping', () => {
     expect(groups.map((g) => g.surface)).toEqual(['floor', 'wall', 'ceiling']);
     expect(groups.map((g) => g.label)).toEqual(['Floor', 'Walls', 'Ceiling']);
     expect(finishOptions('floor')).toEqual(MATERIAL_LIST.filter((m) => m.surface === 'floor'));
-    // Murals go on one wall face (the face panel offers them), not on a whole room.
-    expect(finishOptions('wall')).toEqual(MATERIAL_LIST.filter((m) => m.surface === 'wall' && !m.id.startsWith('wall.mural.')));
+    // Murals, the inlay wall and the mosaic band go on one wall face (the face panel offers them), not on a whole room.
+    const faceOnly = ['wall.texture.inlay', 'wall.tile.stone.mosaic'];
+    expect(finishOptions('wall')).toEqual(MATERIAL_LIST.filter((m) => m.surface === 'wall' && !m.id.startsWith('wall.mural.') && !faceOnly.includes(m.id)));
     expect(finishOptions('wall', undefined, { murals: true })).toEqual(MATERIAL_LIST.filter((m) => m.surface === 'wall'));
-    expect(finishOptions('wall', undefined, { murals: true }).map((m) => m.id)).toContain('wall.mural.meadow.dado');
+    expect(finishOptions('wall', undefined, { murals: true }).map((m) => m.id)).toEqual(expect.arrayContaining(['wall.mural.meadow.dado', ...faceOnly]));
+    // The grooved wall tiles, so a whole room can take it; the new floors are room floors.
+    expect(finishOptions('wall').map((m) => m.id)).toContain('wall.texture.grooved');
+    expect(finishOptions('floor').map((m) => m.id)).toEqual(expect.arrayContaining(['floor.tile.cream.gloss', 'floor.tile.beige.matte']));
     // Floors and walls never mix.
     expect(finishOptions('floor').every((m) => m.id.startsWith('floor.'))).toBe(true);
     expect(finishOptions('wall').every((m) => m.id.startsWith('wall.'))).toBe(true);

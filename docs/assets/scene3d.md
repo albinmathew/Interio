@@ -32,7 +32,10 @@ their normal and roughness maps, and the browser shades the weave into a colour 
 finish colour (`furnitureTextures.ts`). Wood species, marble, granite, terrazzo and the woven
 sets ship a colour map only (plus a normal map where noted) and are tinted towards the finish
 colour in the browser. The fluted, slatted and wainscot reliefs are drawn in code over these
-sets; they add no files. Neither do the reflections of glass and mirror, which come from
+sets; they add no files. Neither do the designer finishes (`featureArt.ts`): the mottled
+walls with grooves or black inlays and the stone tile with its mosaic band are painted in
+code, and the polished cream and matte beige floor tiles are cut, tile by tile, from the
+`marble` and `plaster` sets. Neither do the reflections of glass and mirror, which come from
 three's `RoomEnvironment`, generated on the GPU.
 
 ## Environment map
@@ -78,12 +81,12 @@ The furniture sets reuse other materials' sets where that holds up: white quartz
 | `textures/tile-large` | Tiles 107 | ambientCG, https://ambientcg.com/a/Tiles107 | CC0-1.0 | `floor.tile.white`, `floor.tile.grey`, `wall.tile.white` |
 | `textures/tile-small` | Tiles 133 A | ambientCG, https://ambientcg.com/a/Tiles133A | CC0-1.0 | `floor.tile.antiskid` |
 | `textures/tile-subway` | Tiles 010 | ambientCG, https://ambientcg.com/a/Tiles010 | CC0-1.0 | `wall.tile.subway` |
-| `textures/marble` | Marble 012 | ambientCG, https://ambientcg.com/a/Marble012 | CC0-1.0 | `floor.marble` |
+| `textures/marble` | Marble 012 | ambientCG, https://ambientcg.com/a/Marble012 | CC0-1.0 | `floor.marble`; cut into tiles for `floor.tile.cream.gloss` |
 | `textures/terrazzo` | Tiles 043 | ambientCG, https://ambientcg.com/a/Tiles043 | CC0-1.0 | `floor.terrazzo` |
 | `textures/carpet` | Carpet 016 | ambientCG, https://ambientcg.com/a/Carpet016 | CC0-1.0 | `floor.carpet.beige`, `floor.carpet.grey` |
 | `textures/chevron` | Wood Floor 052 | ambientCG, https://ambientcg.com/a/WoodFloor052 | CC0-1.0 | `floor.chevron` |
 | `textures/slate` | Granite Tile | Poly Haven, https://polyhaven.com/a/granite_tile | CC0-1.0 | `floor.slate` |
-| `textures/plaster` (color, normal) | Plaster 001 | ambientCG, https://ambientcg.com/a/Plaster001 | CC0-1.0 | `floor.microcement`, `wall.microcement`, custom floor colours; furniture `ceramic.terracotta` |
+| `textures/plaster` (color, normal) | Plaster 001 | ambientCG, https://ambientcg.com/a/Plaster001 | CC0-1.0 | `floor.microcement`, `wall.microcement`, custom floor colours; cut into tiles for `floor.tile.beige.matte`; furniture `ceramic.terracotta` |
 | `textures/travertine` (color, normal) | Travertine 009 | ambientCG, https://ambientcg.com/a/Travertine009 | CC0-1.0 | `floor.travertine`, `wall.stone.travertine`; furniture `stone.travertine` |
 | `textures/marble-black` (color) | Marble 016 | ambientCG, https://ambientcg.com/a/Marble016 | CC0-1.0 | `floor.marble.black`; furniture `stone.marble.black` |
 | `textures/fabric-linen` (normal, rough) | Rough Linen | Poly Haven, https://polyhaven.com/a/rough_linen | CC0-1.0 | `wall.wallpaper.linen`; furniture linens, cottons, custom fabric colours |

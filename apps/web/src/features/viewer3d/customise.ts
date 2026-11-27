@@ -140,7 +140,7 @@ const SECTION_RULES: Record<MaterialDef['surface'], { label: string; test: (id: 
   ],
   wall: [
     { label: 'Paint', test: (id) => id.startsWith('wall.paint.') },
-    { label: 'Panelling and paper', test: (id) => /^wall\.(wood|panel|wallpaper)/.test(id) },
+    { label: 'Panelling and paper', test: (id) => /^wall\.(wood|panel|wallpaper|texture)/.test(id) },
     { label: 'Murals', test: (id) => isMuralFinish(id) },
     { label: 'Stone, tile and plaster', test: () => true },
   ],

@@ -25,6 +25,24 @@ export { ContactShade, DadoLayer, OpeningsLayer, RailingsLayer, SkirtingLayer, t
 export { DADO_CAP, DADO_DEPTH, dadoParts, type DadoWall, type PanelSpec } from './dado';
 export { createMuralMaterial, provideMuralImage, setMuralImageLoader, type MuralFace, type MuralImageLoader } from './murals';
 export { muralThumbnail, paintMural } from './muralArt';
+export { createFaceFeatureMaterial, featureRegion } from './faceFinishes';
+export { featureSwatch, hasPaintedSwatch, inlayDensity, paintGrooved, paintInlayWall, paintMosaic, paintTiles, type PaintedMaps, type TilesOptions } from './featureArt';
+export {
+  GROOVED_FINISH,
+  GROOVES,
+  INLAY,
+  INLAY_FINISH,
+  MOSAIC,
+  MOSAIC_FINISH,
+  featureSeed,
+  grooveHeights,
+  inlayLines,
+  isFaceMappedFeature,
+  mosaicAt,
+  mosaicCells,
+  type InlayLine,
+  type MosaicCell,
+} from './featureSpecs';
 export { applyMuralTransform, faceExtent, faceRunsLeftward, muralRegion, muralSpan, muralTransform, paintAspect, type FaceExtent, type MuralTransform } from './muralSpecs';
 export { contactShading, type ContactShading, type ShadeQuad } from './shading';
 export { applyFit, fitModel, rotateBoundsY, type Bounds, type ModelFit } from './fit';

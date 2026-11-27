@@ -7,6 +7,7 @@ import { resolveSurfaceFinish, type MaterialDef } from '@interio/core';
 import { invalidate } from '@react-three/fiber';
 import * as THREE from 'three';
 import { textureSpecFor, tintToward, uvTransform, type TextureSpec } from './materialSpecs';
+import { paintGrooved, paintMosaic, paintTiles, type PaintedMaps } from './featureArt';
 import { PATTERNS, applyShade, relief } from './texturePixels';
 
 let baseUrl = '/textures';
@@ -40,10 +41,32 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
-/** The pattern's relief over the set's colour map (or over white), as canvas textures. */
+function painted(maps: PaintedMaps): TextureSet {
+  const color = new THREE.CanvasTexture(maps.color);
+  color.colorSpace = THREE.SRGBColorSpace;
+  return { color, normal: maps.normal ? new THREE.CanvasTexture(maps.normal) : null, rough: null };
+}
+
+/** Painting takes a moment: let the frame with the flat colour go out first. */
+const later = <T>(fn: () => T): Promise<T> => new Promise((resolve, reject) => setTimeout(() => {
+  try {
+    resolve(fn());
+  } catch (error) {
+    reject(error instanceof Error ? error : new Error(String(error)));
+  }
+}, 0));
+
+/** The pattern's relief over the set's colour map (or over white), or a painted design, as canvas textures. */
 async function patternSet(spec: TextureSpec): Promise<TextureSet> {
   const pattern = spec.pattern!;
-  const n = 1024;
+  const n = pattern.px ?? 1024;
+  if (pattern.kind === 'grooves') return later(() => painted(paintGrooved(spec.avg, n)));
+  if (pattern.kind === 'mosaic') return later(() => painted(paintMosaic(n)));
+  if (pattern.kind === 'tiles') {
+    const image = await loadImage(`${baseUrl}/${spec.set}/color.jpg`);
+    const opts = { count: pattern.count, size: spec.size, tone: spec.avg, figure: pattern.figure ?? 1, crop: pattern.crop, grout: pattern.grout };
+    return later(() => painted(paintTiles(image, n, opts)));
+  }
   const field =
     pattern.kind === 'flutes'
       ? PATTERNS.flutes(pattern.count)
@@ -75,7 +98,7 @@ async function patternSet(spec: TextureSpec): Promise<TextureSet> {
 }
 
 function loadSet(spec: TextureSpec): Promise<TextureSet> {
-  const key = spec.pattern ? `${spec.set}+${spec.pattern.kind}${spec.pattern.count}` : spec.set!;
+  const key = spec.pattern ? `${spec.set}+${JSON.stringify(spec.pattern)}+${spec.avg}` : spec.set!;
   let p = sets.get(key);
   if (!p) {
     if (spec.pattern) p = patternSet(spec);
@@ -94,15 +117,15 @@ function loadSet(spec: TextureSpec): Promise<TextureSet> {
 
 /** The set's textures with this spec's tiling. Clones share the image, so it uploads once. */
 function loadVariant(spec: TextureSpec): Promise<TextureSet> {
-  const key = `${spec.set}@${spec.size}@${spec.rotate ?? 0}@${spec.pattern?.kind ?? ''}`;
+  const key = `${spec.set}@${spec.size}x${spec.sizeV ?? spec.size}@${spec.rotate ?? 0}@${spec.pattern ? JSON.stringify(spec.pattern) : ''}@${spec.avg}`;
   let p = variants.get(key);
   if (!p) {
-    const { repeat, rotation } = uvTransform(spec);
+    const { repeat, repeatV, rotation } = uvTransform(spec);
     const place = (t: THREE.Texture | null) => {
       if (!t) return null;
       const c = t.clone();
       c.wrapS = c.wrapT = THREE.RepeatWrapping;
-      c.repeat.set(repeat, repeat);
+      c.repeat.set(repeat, repeatV);
       c.rotation = rotation;
       c.anisotropy = 8;
       c.needsUpdate = true;
