@@ -81,6 +81,7 @@ export const FURNITURE_MATERIAL_LIST: FurnitureMaterial[] = [
   f('stone.marble.white', 'White marble', 'stone', '#f0eeea', 0.2, { clearcoat: 0.6 }),
   f('stone.marble.black', 'Black marble', 'stone', '#1e1f21', 0.2, { clearcoat: 0.6 }),
   f('stone.quartz.white', 'White quartz', 'stone', '#ebe8e2', 0.3),
+  f('stone.quartz.plain', 'Plain white quartz', 'stone', '#efede8', 0.22, { clearcoat: 0.4 }),
   f('stone.granite.black', 'Black granite', 'stone', '#2a2c2e', 0.28),
   f('stone.terrazzo', 'Terrazzo', 'stone', '#d9d3c9', 0.35),
   f('stone.travertine', 'Travertine', 'stone', '#d8c7ad', 0.5),

@@ -26,7 +26,7 @@ import { Model, box, cyl, lathe, param, rbox, tube, type BuildContext } from './
 
 export const DL_FRONTS: FinishSlot = { id: 'fronts', label: 'Fronts', kind: 'wood', default: 'wood.walnut' };
 export const DL_CARCASS: FinishSlot = { id: 'carcass', label: 'Carcass, plinth and end panels', kind: 'wood', default: 'wood.walnut' };
-export const DL_WORKTOP: FinishSlot = { id: 'worktop', label: 'Worktop', kind: 'stone', default: 'stone.quartz.white' };
+export const DL_WORKTOP: FinishSlot = { id: 'worktop', label: 'Worktop', kind: 'stone', default: 'stone.quartz.plain' };
 export const DL_PROFILE: FinishSlot = { id: 'handles', label: 'Gola profile', kind: 'metal', default: 'metal.black' };
 
 /** Base units, sink, hob and corner. Fronts are walnut; the charcoal variant is `lacquer.graphite`. */
