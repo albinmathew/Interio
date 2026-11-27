@@ -65,6 +65,8 @@ export const FURNITURE_MATERIAL_LIST: FurnitureMaterial[] = [
   f('wood.teak', 'Teak', 'wood', '#9b6b3f', 0.58),
   f('wood.walnut', 'Walnut', 'wood', '#6e4a32', 0.55),
   f('wood.wenge', 'Dark wenge', 'wood', '#3b2a22', 0.55),
+  // A walnut-stained laminate with an oak figure, warmer and redder than the walnut veneer.
+  f('wood.walnut.warm', 'Warm walnut', 'wood', '#723f27', 0.5),
   f('wood.white', 'White-washed wood', 'wood', '#ebe5da', 0.65),
   // painted and laminated panels
   f('lacquer.white', 'Matte white', 'lacquer', '#f5f4f0', 0.55),

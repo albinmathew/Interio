@@ -17,6 +17,7 @@ import { OUTDOOR_ENTRIES } from './outdoor';
 import { ACCESSORY_ENTRIES } from './accessories';
 import { ESSENTIALS_ENTRIES } from './essentials';
 import { KIDS_ENTRIES } from './kids';
+import { DLIFE_FURNITURE_ENTRIES } from './dlife.furniture';
 
 export const ENTRIES: CatalogEntry[] = [
   ...SEATING_ENTRIES,
@@ -33,4 +34,5 @@ export const ENTRIES: CatalogEntry[] = [
   ...ACCESSORY_ENTRIES,
   ...ESSENTIALS_ENTRIES,
   ...KIDS_ENTRIES,
+  ...DLIFE_FURNITURE_ENTRIES,
 ];

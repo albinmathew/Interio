@@ -110,6 +110,8 @@ export const FURNITURE_TEXTURES: Record<string, FurnitureTextureSpec | null> = {
   'wood.ash': S.ash,
   'wood.teak': S.teak,
   'wood.walnut': S.walnut,
+  // Walnut-stained laminate: the oak's cathedral figure, tinted.
+  'wood.walnut.warm': S.oak,
   'wood.wenge': S.wenge,
   'wood.white': S.ash,
   // Painted panels: an even, flat finish.
