@@ -13,6 +13,7 @@ import {
 } from '@interio/core';
 import { describe, expect, it } from 'vitest';
 import { CUSTOM_TEXTURES, FURNITURE_SETS, FURNITURE_TEXTURES, furnitureSets, furnitureTextureSpec } from '../src/furnitureSpecs';
+import { isFaceMappedFeature } from '../src/featureSpecs';
 import { CUSTOM_FLOOR_TEXTURE, SURFACE_TEXTURES, isFlatFinish, textureSpecFor } from '../src/materialSpecs';
 import { DEFAULT_FLOOR, surfaceFinish } from '../src/surfaces';
 import { PATTERNS, applyShade, averageLinear, linearToByte, normaliseRoughness, relief, shadeFromNormals, tintPixels } from '../src/texturePixels';
@@ -80,7 +81,7 @@ describe('surface textures', () => {
   it('every palette finish has a texture set or is a deliberate flat paint (murals are mapped per face instead)', () => {
     for (const m of MATERIAL_LIST) {
       const spec = SURFACE_TEXTURES[m.id];
-      if (isMuralFinish(m.id)) {
+      if (isMuralFinish(m.id) || isFaceMappedFeature(m.id)) {
         expect(spec, m.id).toBeUndefined();
         continue;
       }
@@ -90,7 +91,7 @@ describe('surface textures', () => {
       if (spec.noColor) expect(existsSync(file(spec.set!, 'normal')), m.id).toBe(true);
       if (!spec.set) expect(spec.pattern, m.id).toBeDefined();
     }
-    for (const id of ['floor.oak.smoked', 'floor.chevron', 'floor.travertine', 'floor.slate', 'floor.marble.black', 'floor.microcement', 'wall.panel.fluted', 'wall.panel.wainscot', 'wall.tile.zellige', 'ceiling.wood'])
+    for (const id of ['floor.oak.smoked', 'floor.chevron', 'floor.travertine', 'floor.slate', 'floor.marble.black', 'floor.microcement', 'wall.panel.fluted', 'wall.panel.wainscot', 'wall.tile.zellige', 'ceiling.wood', 'floor.tile.cream.gloss', 'floor.tile.beige.matte', 'wall.texture.grooved', 'wall.tile.stone.mosaic'])
       expect(textureSpecFor(id), id).toBeDefined();
   });
 

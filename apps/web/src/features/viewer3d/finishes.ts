@@ -9,6 +9,7 @@ import {
   MATERIAL_LIST,
   defaultFloorFor,
   defaultWallFor,
+  isFaceOnlyFinish,
   isMuralFinish,
   resolveSurfaceFinish,
   type Id,
@@ -36,11 +37,12 @@ function isPaint(def: MaterialDef): boolean {
 /**
  * The finishes offered for a surface, in palette order. Floors and walls get their own
  * entries; a ceiling gets the ceiling entries followed by the wall paints, so it can be
- * coloured. Murals map one picture across one wall face, so they are offered for a single
- * face (`murals: true`), not for every wall of a room.
+ * coloured. Murals map one picture across one wall face, and the other face finishes (the
+ * inlay wall, the mosaic band) are laid out across one face too, so they are offered for a
+ * single face (`murals: true`), not for every wall of a room.
  */
 export function finishOptions(surface: Surface, list: readonly MaterialDef[] = MATERIAL_LIST, opts: { murals?: boolean } = {}): MaterialDef[] {
-  const own = list.filter((m) => m.surface === surface && (opts.murals || !isMuralFinish(m.id)));
+  const own = list.filter((m) => m.surface === surface && (opts.murals || !isFaceOnlyFinish(m.id)));
   return surface === 'ceiling' ? [...own, ...list.filter(isPaint)] : own;
 }
 

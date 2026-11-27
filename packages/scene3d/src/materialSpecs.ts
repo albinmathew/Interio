@@ -5,15 +5,29 @@
  * `docs/assets/scene3d.md`).
  */
 
-/** A relief drawn in code over one repeat (see `PATTERNS` in `texturePixels.ts`). */
+/**
+ * A pattern drawn in code over one repeat: a relief (see `PATTERNS` in `texturePixels.ts`),
+ * or one of the painted designs (see `featureArt.ts`): `tiles` cuts large floor tiles from
+ * the set's stone, `grooves` is the mottled wall with grooves, `mosaic` the stone tile with
+ * its mosaic band. Painted designs are painted in the spec's `avg` colour, so the finish
+ * colour tints them by exactly nothing.
+ */
 export interface PatternSpec {
-  kind: 'flutes' | 'slats' | 'wainscot' | 'beadboard';
-  /** Flutes, boards or panels across one repeat. */
+  kind: 'flutes' | 'slats' | 'wainscot' | 'beadboard' | 'tiles' | 'grooves' | 'mosaic';
+  /** Flutes, boards, panels or tiles across one repeat. */
   count: number;
   /** Wainscot: height of the panelling as a share of the repeat. */
   top?: number;
   /** Strength of the relief in the normal map. Default 1. */
   depth?: number;
+  /** Side of the canvas the pattern is drawn on, in pixels. Default 1024. */
+  px?: number;
+  /** Tiles: how much of the stone's own figure shows (1 as is, less for fainter veining). */
+  figure?: number;
+  /** Tiles: share of the stone image each tile is cut from. */
+  crop?: number;
+  /** Tiles: darkness of the grout joint, 0..1. */
+  grout?: number;
 }
 
 export interface TextureSpec {
@@ -25,6 +39,8 @@ export interface TextureSpec {
   pattern?: PatternSpec;
   /** Metres of surface covered by one repeat of the texture. Mesh UVs are in metres. */
   size: number;
+  /** Metres one repeat covers up a wall, when not `size`: wall `v` starts at the floor, so a design can sit at a height. */
+  sizeV?: number;
   /** Rotation of the pattern in degrees. */
   rotate?: number;
   /** Average colour of the set's colour map (sRGB hex), used to tint it towards the finish colour. */
@@ -108,6 +124,14 @@ export const SURFACE_TEXTURES: Record<string, TextureSpec> = {
   'wall.tile.zellige': { ...SETS.tileSmall, size: 1.2 },
   'wall.panel.beadboard': SETS.beadboard,
   'ceiling.wood': SETS.slats,
+  // 800 mm polished tiles, each cut from its own part of the marble, its veining faint.
+  'floor.tile.cream.gloss': { set: 'marble', size: 4.8, avg: '#ede6d8', normalScale: 0.5, pattern: { kind: 'tiles', count: 6, px: 2048, figure: 0.22, crop: 0.5, grout: 0.22 } },
+  // 600 mm matte tiles of a soft cement-like stone.
+  'floor.tile.beige.matte': { set: 'plaster', size: 3.6, avg: '#cbc2b3', normalScale: 0.7, pattern: { kind: 'tiles', count: 6, px: 2048, figure: 1.1, crop: 0.45, grout: 0.3 } },
+  // The mottled wall covering with a groove every 325 mm, six to a repeat.
+  'wall.texture.grooved': { set: null, size: 1.95, avg: '#e0ceb5', normalScale: 0.8, pattern: { kind: 'grooves', count: 6, px: 2048 } },
+  // 600 x 300 mm stone tiles, the mosaic band 1.1 to 1.5 m above the floor; 4.8 m up, so it shows once.
+  'wall.tile.stone.mosaic': { set: null, size: 2.4, sizeV: 4.8, avg: '#d3c6ae', normalScale: 0.6, pattern: { kind: 'mosaic', count: 24, px: 2048 } },
 };
 
 /**
@@ -159,7 +183,7 @@ export function tintToward(target: string, avg: string, cap = 1.6): [number, num
   return ratio.map((v) => Math.max(0.04, v * k)) as [number, number, number];
 }
 
-/** UV transform for a spec: mesh UVs are metres, so one repeat spans `size` metres. */
-export function uvTransform(spec: TextureSpec): { repeat: number; rotation: number } {
-  return { repeat: 1 / spec.size, rotation: ((spec.rotate ?? 0) * Math.PI) / 180 };
+/** UV transform for a spec: mesh UVs are metres, so one repeat spans `size` metres (`sizeV` up a wall). */
+export function uvTransform(spec: TextureSpec): { repeat: number; repeatV: number; rotation: number } {
+  return { repeat: 1 / spec.size, repeatV: 1 / (spec.sizeV ?? spec.size), rotation: ((spec.rotate ?? 0) * Math.PI) / 180 };
 }

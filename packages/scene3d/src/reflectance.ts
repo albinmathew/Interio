@@ -15,6 +15,8 @@ export interface FloorReflection {
 const BY_FINISH: Record<string, FloorReflection | null> = {
   'floor.marble': { strength: 1, blur: 0.18 },
   'floor.marble.black': { strength: 1, blur: 0.16 },
+  // Polished vitrified tile: a crisp, bright reflection of windows and lamps.
+  'floor.tile.cream.gloss': { strength: 0.95, blur: 0.17 },
   'floor.tile.white': { strength: 0.8, blur: 0.26 },
   'floor.tile.grey': { strength: 0.7, blur: 0.3 },
   'floor.terrazzo': { strength: 0.6, blur: 0.34 },
@@ -22,6 +24,8 @@ const BY_FINISH: Record<string, FloorReflection | null> = {
   'floor.travertine': { strength: 0.42, blur: 0.42 },
   'floor.microcement': { strength: 0.32, blur: 0.5 },
   'floor.slate': { strength: 0.22, blur: 0.55 },
+  // Matte stone tile: only a soft sheen where the light grazes it.
+  'floor.tile.beige.matte': { strength: 0.16, blur: 0.62 },
   // Lacquered timber: a faint, soft sheen.
   'floor.oak': { strength: 0.3, blur: 0.6 },
   'floor.ash': { strength: 0.28, blur: 0.62 },

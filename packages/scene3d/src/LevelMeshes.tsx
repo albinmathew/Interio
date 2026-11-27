@@ -11,6 +11,8 @@ import { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { geometryFromMesh } from './geometry';
 import { ContactShade, DadoLayer, OpeningsLayer, RailingsLayer, SkirtingLayer, WallStubs } from './Joinery';
+import { createFaceFeatureMaterial } from './faceFinishes';
+import { isFaceMappedFeature } from './featureSpecs';
 import { hideFromMirror, makeReflective } from './FloorMirror';
 import { createSurfaceMaterial } from './materials';
 import { createMuralMaterial } from './murals';
@@ -57,6 +59,8 @@ function material(level: Level, g: MeshGroup, textures: boolean): THREE.MeshStan
       if (!finish) return createSurfaceMaterial(undefined, { color: EXTERIOR_WALL_COLOR, roughness: 0.9 });
       // A mural is the picture itself, not a detail: it shows whatever the texture setting.
       if (parseMuralFinish(finish)) return createMuralMaterial(finish, g.geometry, g.wallId ? muralSpan(level, g.wallId, g.side ?? 'left', finish) : null)!;
+      // A designed wall laid out once across its run (the inlay strips): like a mural, it shows whatever the texture setting.
+      if (isFaceMappedFeature(finish)) return createFaceFeatureMaterial(finish, g.geometry, g.wallId ? muralSpan(level, g.wallId, g.side ?? 'left', finish) : null)!;
       return createSurfaceMaterial(finish, TRIM, { textures, surface });
     case 'wallTop':
       return createSurfaceMaterial(undefined, g.wallKind === 'wall' ? { color: WALL_CUT_COLOR, roughness: 0.9 } : TRIM);

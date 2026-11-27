@@ -136,6 +136,7 @@ Every room has a floor finish, a wall finish and a ceiling colour. The 3D view a
 - In Plan mode, click inside a room and choose **Floor finish** and **Wall finish** in the panel on the right.
 - Changing a room's type in Plan mode suggests a floor finish that suits it, such as tiles for a bathroom.
 - The swatches are grouped (wood, stone and tile, paint, panelling and paper). The last swatch of each surface, with the pipette, picks any colour.
+- **Designer finishes.** **Glossy cream vitrified tile** (800 mm polished tiles that mirror windows and lamps in the walkthrough) and **Matte beige stone tile** (600 mm) are under the floor's stone and tile. **Textured wall with grooves**, a warm mottled wall covering with a groove every 325 mm, is under panelling and paper and suits a whole room.
 
 ## Customise furniture and walls
 
@@ -143,6 +144,7 @@ Every room has a floor finish, a wall finish and a ceiling colour. The 3D view a
 - **Apply to all.** **Apply to all ... in this home** gives every item of the same kind these finishes, in one undo step.
 - **One wall.** Click a wall, open the room's **Finishes** tab and press **Finish this wall only**, or `Alt`-click the wall to go straight there. Pick a finish or a colour for that face of the wall; **Use the room's finish** hands it back to the room. Outside faces of the home work the same way.
 - **Murals.** The wall panel has a **Murals** section: **Spring meadow mural** paints one picture across the whole face, and **Meadow mural over beadboard** puts cream beadboard panelling with a cap rail up to 1.1 m and the mural above it. The picture is spread over that one face, not repeated, and doors and windows cut through it. **Cream beadboard** in **Panelling and paper** panels a whole wall.
+- **Feature walls.** Two finishes belong on one face of a wall, so only the wall panel offers them. **Textured wall with black inlays** (panelling and paper) lays thin black metal strips of uneven lengths over the mottled finish, once across the whole wall: the layout is not repeated, runs on across in-line pieces of the same wall and stays the same each time you open the project. **Stone tile with mosaic band** (stone, tile and plaster) is a kitchen splash: sandy 600 x 300 mm tiles with a band of 100 mm squares in beige, taupe and grey from 1.1 to 1.5 m above the floor, between worktop and wall units. Doors and windows cut through both.
 - **Your own image as a mural.** On the same panel press **Use my image as a mural** and choose a picture (JPEG, PNG or WebP). It covers the face, cropped to fit rather than stretched. Tick **Beadboard panelling below** first for panelling under it; the tick also switches the panelling on or off for a mural the wall already shows. The picture stays on your computer: it is saved with the project in this browser and travels in an exported project file. Nothing is uploaded.
 - Older catalog models that have no parts to change show no Finishes section.
 

@@ -42,6 +42,8 @@ export const MATERIAL_LIST: MaterialDef[] = [
   m('floor.slate', 'Slate', 'floor', '#55595c', 0.6),
   m('floor.marble.black', 'Black marble', 'floor', '#232426', 0.15),
   m('floor.microcement', 'Microcement', 'floor', '#b5b1aa', 0.5),
+  m('floor.tile.cream.gloss', 'Glossy cream vitrified tile', 'floor', '#ede6d8', 0.1),
+  m('floor.tile.beige.matte', 'Matte beige stone tile', 'floor', '#cbc2b3', 0.75),
   m('wall.paint.white', 'Warm white', 'wall', '#f4f1ea', 0.9),
   m('wall.paint.ivory', 'Ivory', 'wall', '#ece3d0', 0.9),
   m('wall.paint.sand', 'Sand', 'wall', '#d9c7a8', 0.9),
@@ -71,6 +73,9 @@ export const MATERIAL_LIST: MaterialDef[] = [
   m('wall.microcement', 'Microcement', 'wall', '#b3afa8', 0.6),
   m('wall.tile.zellige', 'Zellige tile', 'wall', '#dfe5dc', 0.25),
   m('wall.panel.beadboard', 'Cream beadboard', 'wall', '#efe6d4', 0.7),
+  m('wall.texture.inlay', 'Textured wall with black inlays', 'wall', '#dccaa9', 0.85),
+  m('wall.texture.grooved', 'Textured wall with grooves', 'wall', '#e0ceb5', 0.85),
+  m('wall.tile.stone.mosaic', 'Stone tile with mosaic band', 'wall', '#d3c6ae', 0.55),
   m('wall.mural.meadow', 'Spring meadow mural', 'wall', '#dfe3cf', 0.9),
   m('wall.mural.meadow.dado', 'Meadow mural over beadboard', 'wall', '#e7e3cf', 0.9),
   m('ceiling.white', 'White ceiling', 'ceiling', '#fafaf8', 0.95),
@@ -160,6 +165,18 @@ export function withMuralDado(value: string, dado: boolean): string | null {
 /** True for any mural finish. Murals belong on one wall face, not on a whole room. */
 export function isMuralFinish(value: string | undefined): boolean {
   return parseMuralFinish(value) !== null;
+}
+
+/**
+ * Finishes laid out once across a whole wall face rather than tiled, so they belong on one
+ * face, not on every wall of a room: the murals, the wall with black inlay lines (their
+ * layout spans the wall once) and the stone tile with its mosaic band (set at worktop height).
+ */
+export const FACE_FINISHES: readonly string[] = ['wall.texture.inlay', 'wall.tile.stone.mosaic'];
+
+/** True for a finish offered per wall face only: a mural or one of `FACE_FINISHES`. */
+export function isFaceOnlyFinish(value: string | undefined): boolean {
+  return !!value && (FACE_FINISHES.includes(value) || isMuralFinish(value));
 }
 
 /** Asset ids of the user's murals a project's walls show (every level, both faces). */

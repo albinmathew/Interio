@@ -4,7 +4,7 @@
  * shows their flat colour).
  */
 import { MATERIALS, parseMuralFinish } from '@interio/core';
-import { muralThumbnail, textureSpecFor, tintToward } from '@interio/scene3d';
+import { featureSwatch, hasPaintedSwatch, muralThumbnail, paintTiles, textureSpecFor, tintToward } from '@interio/scene3d';
 import { useEffect, useState } from 'react';
 import { tintPixels } from './finishes';
 
@@ -63,10 +63,26 @@ function withPanelling(painted: string): Promise<string> {
   });
 }
 
-const hasSwatch = (id: string): boolean => !!textureSpecFor(id) || parseMuralFinish(id)?.source.kind === 'builtin';
+/** A designed wall's swatch, painted in code (the inlay strips, the grooves, the mosaic band). */
+function paintedSwatch(id: string): Promise<string | null> {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      try {
+        const url = featureSwatch(id, SIZE);
+        if (url) ready.set(id, url);
+        resolve(url);
+      } catch {
+        resolve(null);
+      }
+    }, 0);
+  });
+}
+
+const hasSwatch = (id: string): boolean => !!textureSpecFor(id) || parseMuralFinish(id)?.source.kind === 'builtin' || hasPaintedSwatch(id);
 
 function build(id: string): Promise<string | null> {
   if (parseMuralFinish(id)) return muralSwatch(id);
+  if (hasPaintedSwatch(id)) return paintedSwatch(id);
   const spec = textureSpecFor(id);
   const def = MATERIALS[id];
   if (!spec || !def) return Promise.resolve(null);
@@ -74,13 +90,20 @@ function build(id: string): Promise<string | null> {
     const img = new Image();
     img.onload = () => {
       try {
-        const canvas = document.createElement('canvas');
-        canvas.width = canvas.height = SIZE;
-        const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
-        ctx.drawImage(img, 0, 0, SIZE, SIZE);
-        const pixels = ctx.getImageData(0, 0, SIZE, SIZE);
-        tintPixels(pixels.data, tintToward(def.color, spec.avg));
-        ctx.putImageData(pixels, 0, 0);
+        const pattern = spec.pattern;
+        let canvas: HTMLCanvasElement;
+        if (pattern?.kind === 'tiles') {
+          // Large tiles: four of them, cut from the stone and painted as the floor paints them.
+          canvas = paintTiles(img, SIZE, { count: 2, size: 1.6, tone: spec.avg, figure: pattern.figure ?? 1, crop: 0.8, grout: pattern.grout }).color;
+        } else {
+          canvas = document.createElement('canvas');
+          canvas.width = canvas.height = SIZE;
+          const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+          ctx.drawImage(img, 0, 0, SIZE, SIZE);
+          const pixels = ctx.getImageData(0, 0, SIZE, SIZE);
+          tintPixels(pixels.data, tintToward(def.color, spec.avg));
+          ctx.putImageData(pixels, 0, 0);
+        }
         const url = canvas.toDataURL('image/jpeg', 0.85);
         ready.set(id, url);
         resolve(url);
