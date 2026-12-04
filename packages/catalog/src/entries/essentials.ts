@@ -64,6 +64,14 @@ export const ESSENTIALS_ENTRIES: CatalogEntry[] = [
     slots: ESS_WARDROBE_SLOTS,
     params: { doors: 3, loft: 0.17, mirror: true },
   }),
+  gen('wardrobe.ceiling.2400', 'Ceiling-height hinged wardrobe 2.4 m', 'storage', ['bedroom'], 'essentialsWardrobe', [2400, 600, 2850], ['wardrobe', 'almirah', 'closet', 'hinged', 'soft-close', 'loft', 'floor to ceiling'], {
+    slots: ESS_WARDROBE_SLOTS,
+    params: { doors: 6, loft: 0.25 },
+  }),
+  gen('wardrobe.ceiling.mirror.2400', 'Ceiling-height wardrobe with mirror shutters 2.4 m', 'storage', ['bedroom'], 'essentialsWardrobe', [2400, 600, 2850], ['wardrobe', 'almirah', 'closet', 'hinged', 'soft-close', 'loft', 'floor to ceiling', 'mirror'], {
+    slots: ESS_WARDROBE_SLOTS,
+    params: { doors: 6, loft: 0.25, mirror: true },
+  }),
   gen('dressing.unit', 'Dressing unit', 'storage', ['bedroom'], 'essentialsDressing', [900, 450, 1700], ['dressing table', 'vanity', 'dresser', 'mirror', 'makeup'], { slots: ESS_DRESSING_SLOTS }),
   gen('desk.writing', 'Writing table', 'office', ['bedroom', 'study'], 'essentialsWritingDesk', [1200, 550, 750], ['desk', 'study table', 'writing table', 'work table'], { slots: ESS_BEDROOM_SLOTS }),
   gen('bed.king.drawers', 'King bed with bottom drawers', 'beds', ['bedroom'], 'essentialsBedDrawers', [1950, 2150, 1150], ['bed', 'king', 'master', 'storage', 'drawers'], {
